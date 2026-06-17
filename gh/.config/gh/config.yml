@@ -1,0 +1,9 @@
+git_protocol: https
+editor: nvim
+prompt: enabled
+pager: bat --theme="Catppuccin Frappe"
+aliases:
+  co: pr checkout
+  prs: pr list
+  issues: issue list
+browser:

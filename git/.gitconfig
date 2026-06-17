@@ -1,0 +1,37 @@
+[user]
+	name = wardseg
+	email = ward.segersw@gmail.com
+
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+
+[core]
+	editor = nvim
+	autocrlf = input
+	pager = bat --theme="Catppuccin Frappe"
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = false
+
+[push]
+	autoSetupRemote = true
+
+[alias]
+	st    = status
+	co    = checkout
+	br    = branch
+	lg    = log --oneline --graph --decorate --all
+	undo  = reset HEAD~1 --mixed
+	wip   = "!git add -A && git commit -m 'wip'"
+	unwip = reset HEAD~1 --mixed
+
+[color]
+	ui = auto
+
+[diff]
+	colorMoved = zebra
+
