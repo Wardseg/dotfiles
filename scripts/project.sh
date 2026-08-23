@@ -10,6 +10,18 @@ usage() {
   exit 1
 }
 
+resolve_project_id() {
+  local ref="$1"
+  if [[ "$ref" =~ ^[0-9]+$ ]]; then
+    echo "$ref"
+    return
+  fi
+  local normalized_ref
+  normalized_ref=$(echo "$ref" | tr '[:upper:]' '[:lower:]' | tr ' _' '--')
+  vja project ls --jsonvja | jq -r --arg name "$normalized_ref" \
+    '.[] | select(.id > 0) | select((.title | ascii_downcase | gsub("[ _]"; "-")) | contains($name)) | .id' | head -1
+}
+
 CMD="$1"
 shift || true
 NAME="$*"
@@ -30,7 +42,7 @@ new)
     exit 1
   fi
 
-  FOLDER_NAME=$(echo "$NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd '[:alnum:]-')
+  FOLDER_NAME=$(echo "$NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd '[:alnum:]_-')
   PROJECT_DIR="${PROJECTS_ROOT}/${FOLDER_NAME}"
 
   mkdir -p "$PROJECT_DIR"
@@ -39,16 +51,15 @@ new)
   "$SCRIPT_DIR/lib/launch-dashboard.sh" "$PROJECT_ID" "$NAME"
   ;;
 open)
-  MATCH=$(vja project ls --jsonvja | jq -r --arg name "$NAME" \
-    '.[] | select(.id > 0) | select(.title | ascii_downcase | contains($name | ascii_downcase)) | "\(.id)\t\(.title)"' | head -1)
+  PROJECT_ID=$(resolve_project_id "$NAME")
 
-  if [ -z "$MATCH" ]; then
+  if [ -z "$PROJECT_ID" ]; then
     echo "No project found matching: $NAME"
     exit 1
   fi
 
-  PROJECT_ID=$(echo "$MATCH" | cut -f1)
-  PROJECT_NAME=$(echo "$MATCH" | cut -f2)
+  PROJECT_NAME=$(vja project ls --jsonvja | jq -r --arg id "$PROJECT_ID" \
+    '.[] | select((.id | tostring) == $id) | .title')
 
   "$SCRIPT_DIR/lib/launch-dashboard.sh" "$PROJECT_ID" "$PROJECT_NAME"
   ;;
