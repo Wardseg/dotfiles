@@ -1,0 +1,12 @@
+session_name: dashboard
+windows:
+  - window_name: mail
+    panes:
+      - neomutt
+  - window_name: tasks
+    layout: even-vertical
+    panes:
+      - shell_command:
+          - watch -n 30 vja bucket ls -o 2
+      - shell_command:
+          - watch -n 60 "vja ls -o 2 --sort=-urgency"

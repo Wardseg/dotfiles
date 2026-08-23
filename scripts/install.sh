@@ -103,7 +103,7 @@ fi
 # --- Stow packages -----------------------------------------------------------
 section "Stowing dotfiles"
 
-PACKAGES=(bash git starship gh lazygit nvim tmux neomutt)
+PACKAGES=(bash git starship gh lazygit nvim tmux neomutt tmuxp)
 
 for pkg in "${PACKAGES[@]}"; do
   if [ -d "$DOTFILES_DIR/$pkg" ]; then

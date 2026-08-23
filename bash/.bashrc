@@ -190,3 +190,6 @@ groute() {
   cp "$template" "$dest"
   echo "Created $dest"
 }
+alias dash="~/.dotfiles/scripts/dashboard.sh"
+alias project="~/.dotfiles/scripts/project.sh"
+alias task="~/.dotfiles/scripts/task.sh"
