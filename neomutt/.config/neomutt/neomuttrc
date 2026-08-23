@@ -1,0 +1,39 @@
+# Identity
+set realname = "Ward Segers"
+set from = "ward.segersw@gmail.com"
+set use_from = yes
+
+# IMAP (incoming)
+set imap_user = "ward.segersw@gmail.com"
+set folder = "imaps://ward.segersw@gmail.com@imap.gmail.com"
+set spoolfile = "+INBOX"
+set imap_check_subscribed = yes
+set imap_authenticators = "oauthbearer"
+set imap_oauth_refresh_command = "~/.local/bin/mutt_oauth2.py ~/.config/neomutt/gmail_oauth2 2>> ~/oauth_stderr.log"
+
+# SMTP (outgoing)
+set smtp_url = "smtps://ward.segersw@gmail.com@smtp.gmail.com:465/"
+set smtp_authenticators = "oauthbearer"
+set smtp_oauth_refresh_command = "~/.local/bin/mutt_oauth2.py ~/.config/neomutt/gmail_oauth2"
+
+# Store cached headers/messages so it's not slow every launch
+set header_cache = "~/.cache/neomutt/headers"
+set message_cachedir = "~/.cache/neomutt/bodies"
+
+# Sensible defaults
+set sort = reverse-date
+set date_format = "%m/%d %I:%M%p"
+set sleep_time = 0
+set mail_check = 60
+auto_view text/html
+alternative_order text/plain text/html
+
+# Sidebar (mailbox list on the side, vim-navigable)
+set sidebar_visible = yes
+set sidebar_width = 24
+bind index,pager \Cj sidebar-next
+bind index,pager \Ck sidebar-prev
+bind index,pager \Co sidebar-open
+
+# Theme
+source ~/.config/neomutt/catppuccin-frappe.muttrc

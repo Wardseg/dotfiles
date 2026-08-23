@@ -6,7 +6,7 @@
 [[ $- == *i* ]] && source ~/.local/share/blesh/ble.sh --noattach
 
 case $- in
-*i*) ;;*) return ;;
+*i*) ;; *) return ;;
 esac
 
 # --- History -----------------------------------------------------------------
@@ -158,3 +158,35 @@ export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
 # --- ble.sh attach (must be last) --------------------------------------------
 [[ ${BLE_VERSION-} ]] && ble-attach
+export GPG_TTY=$(tty)
+
+# --- Custome bash function ---------------------------------------------------
+broute() {
+  if [ -z "$1" ]; then
+    echo "Usage: broute <route-slug>"
+    return 1
+  fi
+  local template=~/adventure_platform/templates/bikepacking-route-template.md
+  local dest=~/adventure_platform/routes/drafts/bikepacking/"$1".md
+  if [ -f "$dest" ]; then
+    echo "Already exists: $dest"
+    return 1
+  fi
+  cp "$template" "$dest"
+  echo "Created $dest"
+}
+
+groute() {
+  if [ -z "$1" ]; then
+    echo "Usage: groute <route-slug>"
+    return 1
+  fi
+  local template=~/adventure_platform/templates/gravel-day-route-template.md
+  local dest=~/adventure_platform/routes/drafts/gravel-day/"$1".md
+  if [ -f "$dest" ]; then
+    echo "Already exists: $dest"
+    return 1
+  fi
+  cp "$template" "$dest"
+  echo "Created $dest"
+}
