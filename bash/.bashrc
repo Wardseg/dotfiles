@@ -190,6 +190,10 @@ groute() {
   cp "$template" "$dest"
   echo "Created $dest"
 }
-alias dash="~/.dotfiles/scripts/dashboard.sh"
-alias project="~/.dotfiles/scripts/project.sh"
-alias task="~/.dotfiles/scripts/task.sh"
+export PATH="$HOME/.local/bin:$PATH"
+
+# vja-task-cli short names
+alias project='vja-project'
+alias dash='vja-dashboard'
+alias main='tmuxp load main'
+export PATH="$HOME/.local/bin:$PATH"

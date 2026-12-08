@@ -25,22 +25,27 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
   exit 0
 fi
 
-tmux new-session -d -s "$SESSION" -n mail "neomutt"
+# Fall back to $HOME if the project folder doesn't exist
+WORKDIR="$PROJECT_DIR"
+[ -d "$WORKDIR" ] || WORKDIR="$HOME"
 
-tmux new-window -t "$SESSION" -n tasks
-tmux split-window -v -t "$SESSION:tasks"
+# Left top: task list (the session's first pane)
+TASKS_PANE=$(tmux new-session -d -s "$SESSION" -n main -x "$(tput cols)" -y "$(tput lines)" -c "$WORKDIR" -P -F '#{pane_id}')
 
-tmux send-keys -t "$SESSION:tasks.1" "watch -n 60 \"vja ls -o ${PROJECT_ID} --sort=-urgency\"" C-m
+# Right 60%: nvim
+NVIM_PANE=$(tmux split-window -h -l 60% -t "$TASKS_PANE" -c "$WORKDIR" -P -F '#{pane_id}')
 
-if [ -d "$PROJECT_DIR" ]; then
-  tmux send-keys -t "$SESSION:tasks.2" "cd '${PROJECT_DIR}'" C-m
-else
-  tmux send-keys -t "$SESSION:tasks.2" "echo 'No folder found at ${PROJECT_DIR}'" C-m
+# Left bottom: terminal in the project root
+SHELL_PANE=$(tmux split-window -v -t "$TASKS_PANE" -c "$WORKDIR" -P -F '#{pane_id}')
+
+tmux set-window-option -t "$TASKS_PANE" automatic-rename off
+
+tmux send-keys -t "$TASKS_PANE" "watch -n 15 \"vja ls -o ${PROJECT_ID} --sort=-urgency\"" C-m
+tmux send-keys -t "$NVIM_PANE" "nvim" C-m
+
+if [ ! -d "$PROJECT_DIR" ]; then
+  tmux send-keys -t "$SHELL_PANE" "echo 'No folder found at ${PROJECT_DIR}'" C-m
 fi
 
-tmux rename-window -t "$SESSION:mail" "mail"
-
-tmux select-window -t "$SESSION:tasks"
-tmux select-pane -t "$SESSION:tasks.2"
-
+tmux select-pane -t "$NVIM_PANE"
 tmux attach -t "$SESSION"

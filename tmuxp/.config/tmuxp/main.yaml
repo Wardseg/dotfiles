@@ -1,0 +1,45 @@
+# load with:  tmuxp load main
+session_name: main
+start_directory: ~/
+
+windows:
+  - window_name: general
+    panes:
+      - null
+
+  - window_name: dev
+    start_directory: ~/dev # ← your code root
+    layout: main-vertical
+    options:
+      main-pane-width: 65%
+    panes:
+      - null
+      - null
+
+  - window_name: notes
+    start_directory: ~/notes # ← your notes/Obsidian/MkDocs clone
+    panes:
+      - nvim .
+
+  - window_name: tasks
+    layout: main-horizontal
+    options:
+      main-pane-height: 70%
+    panes:
+      - watch -n 60 "vja ls --sort=-urgency"
+      - null
+
+  - window_name: server
+    layout: main-vertical
+    options:
+      main-pane-width: 50%
+    panes:
+      - ssh mgmt-bastion
+      - ssh proxmox
+      - null
+
+  - window_name: monitor
+    layout: main-horizontal
+    panes:
+      - ssh proxmox -t "watch -n5 'pct list; echo; qm list'"
+      - null

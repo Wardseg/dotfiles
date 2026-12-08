@@ -9,7 +9,7 @@
 [core]
 	editor = nvim
 	autocrlf = input
-	pager = bat --theme="Catppuccin Frappe"
+	pager = bat --theme='Catppuccin Frappe'
 
 [init]
 	defaultBranch = main
